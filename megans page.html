@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glowing Heart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            height: 100vh;
+            overflow: hidden;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <script>
+
+        // Get the canvas
+        const canvas = document.getElementById("heartCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Animation time
+        let t = 0;
+
+
+        function drawHeart() {
+
+            // Clear the previous frame
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+
+            // Center of the screen
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+
+
+            // Heart pulse
+            const pulse = 1 + Math.sin(t) * 0.08;
+
+
+            // Save canvas state
+            ctx.save();
+
+
+            // Move to center
+            ctx.translate(
+                centerX,
+                centerY
+            );
+
+
+            // Make heart pulse
+            ctx.scale(
+                pulse,
+                pulse
+            );
+
+
+            // Text settings
+            ctx.fillStyle = "#ffb6c1";
+            ctx.font = "10px Arial";
+            ctx.textAlign = "center";
+
+            // Glow
+            ctx.shadowColor = "#ff69b4";
+            ctx.shadowBlur = 25;
+
+
+            // Create the heart
+            for (let i = 0; i < 300; i++) {
+
+                // Angle around the heart
+                let angle =
+                    (i / 300) * Math.PI * 2;
+
+
+                // Mathematical heart equation
+                let x =
+                    16 *
+                    Math.pow(
+                        Math.sin(angle),
+                        3
+                    );
+
+
+                let y =
+                    13 * Math.cos(angle)
+                    - 5 * Math.cos(2 * angle)
+                    - 2 * Math.cos(3 * angle)
+                    - Math.cos(4 * angle);
+
+
+                // Scale heart
+                x *= 16;
+                y *= -16;
+
+
+                // Small movement
+                x +=
+                    Math.sin(
+                        t * 2 + i
+                    ) * 2;
+
+                y +=
+                    Math.cos(
+                        t * 2 + i
+                    ) * 2;
+
+
+                // Write the text
+                ctx.fillText(
+                    "I love you",
+                    x,
+                    y
+                );
+            }
+
+
+           // MEGAN in the middle
+ctx.fillStyle = "#ffffff";
+ctx.font = "bold 32px Arial";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+
+ctx.shadowColor = "#ff69b4";
+ctx.shadowBlur = 30;
+
+ctx.fillText("MEGAN", 0, 0);
+
+
+// Turn off glow
+ctx.shadowBlur = 0;
+
+
+// Restore canvas
+ctx.restore();
+
+
+            // Increase animation
+            t += 0.03;
+
+
+            // Continue animation
+            requestAnimationFrame(
+                drawHeart
+            );
+        }
+
+
+        // Start animation
+        drawHeart();
+
+
+        // Resize canvas when screen changes
+        window.addEventListener(
+            "resize",
+            () => {
+
+                canvas.width =
+                    window.innerWidth;
+
+                canvas.height =
+                    window.innerHeight;
+            }
+        );
+
+    </script>
+
+</body>
+</html>
